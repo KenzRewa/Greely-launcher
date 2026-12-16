@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self'; script-src 'self'; connect-src https://piston-meta.mojang.com https://api.modrinth.com https://cdn.modrinth.com;">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GREERY Launcher</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">G</div><div><b>GREERY</b><small>LAUNCHER</small></div></div>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav active" data-page="home"><span>⌂</span> Beranda</button>
+      <button class="nav" data-page="versions"><span>▤</span> Versi Minecraft</button>
+      <button class="nav" data-page="mods"><span>⬡</span> Mod Center</button>
+      <button class="nav" data-page="profiles"><span>▣</span> Profil & Instance</button>
+      <div class="sidebar-bottom"><div class="status-dot"></div><span>GREERY 1.0.0</span><small>STABLE SHELL</small></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><span class="eyebrow">MINECRAFT CONTROL CENTER</span><h1 id="page-title">Beranda</h1></div><div class="top-actions"><span class="online"><i></i> Siap digunakan</span><button class="icon-button" id="refresh-btn" title="Muat ulang">↻</button></div></header>
+      <section id="page-home" class="page active">
+        <div class="hero">
+          <div class="hero-copy"><span class="pill">YOUR GAME. YOUR RULES.</span><h2>Welcome to<br><em>GREERY.</em></h2><p>Satu tempat untuk mengelola Minecraft Java dan Bedrock, menjelajahi mod, dan mengatur instance game kamu.</p><div class="hero-buttons"><button class="primary" id="play-java">Buka Java Launcher <span>↗</span></button><button class="secondary" id="play-bedrock">Buka Bedrock <span>↗</span></button></div></div>
+          <div class="hero-art"><div class="orb"></div><div class="block block-back"></div><div class="block block-front"><span>G</span></div><div class="art-caption">GREERY<br><b>EDITION 01</b></div></div>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">QUICK ACCESS</span><h3>Game editions</h3></div></div>
+        <div class="edition-grid">
+          <article class="edition-card"><div class="edition-icon java">J</div><div><h4>Java Edition</h4><p>Kelola versi, profil, dan mod Java.</p></div><span class="card-arrow">↗</span></article>
+          <article class="edition-card"><div class="edition-icon bedrock">B</div><div><h4>Bedrock Edition</h4><p>Buka instalasi resmi Minecraft for Windows.</p></div><span class="card-arrow">↗</span></article>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">SYSTEM</span><h3>Status aplikasi</h3></div></div>
+        <div class="stats-grid"><div class="stat"><small>VERSI APLIKASI</small><strong id="app-version">1.0.0</strong></div><div class="stat"><small>ARSITEKTUR</small><strong id="app-arch">Windows x64</strong></div><div class="stat"><small>PROFIL TERSIMPAN</small><strong id="profile-count">0</strong></div></div>
+      </section>
+      <section id="page-versions" class="page">
+        <div class="panel"><div class="panel-head"><div><span class="eyebrow">MOJANG OFFICIAL MANIFEST</span><h3>Daftar versi Minecraft</h3></div><button class="secondary" id="load-versions">Muat versi</button></div><p class="muted">Data versi diambil dari manifest resmi Mojang. Untuk instalasi dan autentikasi game, gunakan Minecraft Launcher resmi.</p><div id="version-list" class="list"><div class="empty">Tekan “Muat versi” untuk mengambil daftar versi.</div></div></div>
+      </section>
+      <section id="page-mods" class="page">
+        <div class="panel"><div class="panel-head"><div><span class="eyebrow">MODRINTH CATALOG</span><h3>Temukan mod</h3></div></div><form id="mod-search" class="search-row"><input id="mod-query" placeholder="Cari Sodium, Lithium, minimap..." autocomplete="off"><button class="primary">Cari mod</button></form><div id="mod-results" class="mod-grid"><div class="empty">Cari mod untuk mulai menjelajah katalog Modrinth.</div></div></div>
+      </section>
+      <section id="page-profiles" class="page">
+        <div class="panel"><div class="panel-head"><div><span class="eyebrow">LOCAL INSTANCES</span><h3>Profil & instance</h3></div></div><form id="profile-form" class="search-row"><input id="profile-name" maxlength="32" placeholder="Nama profil baru" required><button class="primary">Buat profil</button></form><div id="profile-list" class="list"></div></div>
+      </section>
+      <footer>GREERY LAUNCHER <span>•</span> Built for the Minecraft community</footer>
+    </main>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="renderer.js"></script>
+</body>
+</html>
