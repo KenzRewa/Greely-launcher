@@ -1,0 +1,31 @@
+{
+  "name": "greery-launcher",
+  "version": "1.0.0",
+  "description": "GREERY Launcher - Minecraft Java and Bedrock companion launcher",
+  "main": "src/main.js",
+  "author": "KenzRewa",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.greery.launcher",
+    "productName": "GREERY Launcher",
+    "directories": { "output": "release" },
+    "files": ["src/**/*", "package.json"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "GREERY Launcher"
+    }
+  }
+}
